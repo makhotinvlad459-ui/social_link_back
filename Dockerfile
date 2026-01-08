@@ -2,16 +2,11 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
-# Установка системных зависимостей
-RUN apt-get update && apt-get install -y \
-    gcc \
-    && rm -rf /var/lib/apt/lists/*
-
 # Установка Poetry
 RUN pip install poetry==1.6.1
 
 # Копирование зависимостей
-COPY pyproject.toml poetry.lock ./
+COPY pyproject.toml ./
 
 # Установка зависимостей
 RUN poetry config virtualenvs.create false \

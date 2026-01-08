@@ -10,6 +10,7 @@ services:
       - DATABASE_URL_SYNC=postgresql://user:password@db:5432/twitter_corp
     volumes:
       - ./uploads:/app/uploads
+      - ./alembic:/app/alembic
     depends_on:
       - db
     restart: unless-stopped
